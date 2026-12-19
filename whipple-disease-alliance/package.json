@@ -1,0 +1,14 @@
+{
+  "name": "whipple-disease-alliance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website of the Whipple Disease Alliance (phase 1, static site)",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes serve dist"
+  },
+  "dependencies": {
+    "marked": "^14.1.4"
+  }
+}

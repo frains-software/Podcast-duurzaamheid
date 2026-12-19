@@ -1,0 +1,171 @@
+/* Whipple Disease Alliance: calm, readable, print-friendly. No external fonts or scripts. */
+:root {
+  --ink: #17292e;
+  --ink-soft: #4a5d62;
+  --paper: #fbf9f5;
+  --surface: #ffffff;
+  --line: #e2ddd3;
+  --brand: #0d5c63;
+  --brand-dark: #0a3f45;
+  --patients: #a44a26;
+  --patients-soft: #f8ece4;
+  --professionals: #0d5c63;
+  --professionals-soft: #e4f0f0;
+  --notice: #fff6dc;
+  --notice-line: #e5c66a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --accent: var(--brand);
+  --accent-soft: var(--professionals-soft);
+}
+.section-patients { --accent: var(--patients); --accent-soft: var(--patients-soft); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+a { color: var(--brand); text-underline-offset: 0.15em; }
+a:hover { color: var(--brand-dark); }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header__inner {
+  max-width: 72rem; margin: 0 auto; padding: 0.9rem 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--brand-dark); text-decoration: none; font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.01em; white-space: nowrap; }
+.brand b { font-weight: 700; }
+.brand svg { color: var(--brand); flex: none; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin-left: auto; }
+.main-nav a { color: var(--ink); text-decoration: none; font-size: 0.975rem; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+.main-nav a:hover, .main-nav a[aria-current] { border-bottom-color: var(--brand); color: var(--brand-dark); }
+.lang { font-size: 0.875rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; text-decoration: none; }
+.lang:hover { border-color: var(--brand); }
+
+/* Page layout */
+.page { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.page--with-nav { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.prose { max-width: 44rem; min-width: 0; }
+h1, h2, h3, .lead { overflow-wrap: break-word; }
+.page:not(.page--with-nav) .prose { margin: 0 auto; }
+
+.section-nav { position: sticky; top: 1.5rem; font-size: 0.95rem; }
+.section-nav__title { margin: 0 0 0.6rem; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.section-nav ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.section-nav a { display: block; padding: 0.4rem 0 0.4rem 0.9rem; margin-left: -2px; border-left: 2px solid transparent; color: var(--ink-soft); text-decoration: none; line-height: 1.35; }
+.section-nav a:hover { color: var(--ink); }
+.section-nav a[aria-current] { border-left-color: var(--accent); color: var(--ink); font-weight: 600; }
+
+/* Typography */
+.eyebrow { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; color: var(--brand-dark); }
+h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); margin: 0 0 1rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.lead { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 1.75rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+sup.ref { font-size: 0.72em; line-height: 0; }
+sup.ref a { text-decoration: none; padding: 0 0.1em; }
+sup.ref a::before { content: "["; } sup.ref a::after { content: "]"; }
+#sources + ol { font-size: 0.925rem; color: var(--ink-soft); }
+#sources + ol a { word-break: break-word; }
+
+blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+
+.review { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; margin: 0 0 2rem; padding: 0.75rem 1rem; background: var(--notice); border: 1px solid var(--notice-line); border-radius: 6px; font-size: 0.925rem; }
+.disclaimer { margin-top: 3rem !important; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-soft); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 600; color: var(--brand-dark); }
+tr:last-child td { border-bottom: 0; }
+
+/* Buttons and cards */
+.button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 0.7rem 1.3rem; border-radius: 6px; font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.button:hover { color: #fff; filter: brightness(0.9); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; padding: 0; list-style: none; }
+.cards li { margin: 0; }
+.card { display: block; height: 100%; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+.card:hover { border-color: var(--accent); color: var(--ink); }
+.card strong { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--brand-dark); margin-bottom: 0.25rem; }
+.card span { font-size: 0.95rem; color: var(--ink-soft); }
+
+/* Home */
+.home { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.hero { padding: 4.5rem 0 3rem; max-width: 50rem; }
+.hero h1 { font-size: clamp(2.25rem, 5.5vw, 3.5rem); }
+.hero p { font-size: 1.3rem; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+.door { display: flex; flex-direction: column; padding: 2rem; border-radius: 10px; text-decoration: none; color: var(--ink); border: 1px solid transparent; }
+.door--patients { background: var(--patients-soft); }
+.door--professionals { background: var(--professionals-soft); }
+.door:hover { border-color: currentColor; color: var(--ink); }
+.door small { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.door--patients small, .door--patients .door__go { color: var(--patients); }
+.door--professionals small, .door--professionals .door__go { color: var(--professionals); }
+.door strong { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; color: var(--brand-dark); }
+.door p { margin: 0 0 1.5rem; }
+.door__go { margin-top: auto; font-weight: 600; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; margin: 4rem 0; padding: 2.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact b { display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1.1; color: var(--brand); }
+.fact p { margin: 0.5rem 0 0; color: var(--ink-soft); }
+.home-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; }
+.home-columns h2 { margin-top: 0; }
+.home-note { font-size: 0.9rem; color: var(--ink-soft); margin-top: 3rem; }
+
+/* Literature feed */
+.feed { list-style: none; padding: 0 !important; }
+.feed li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.feed a { font-weight: 600; }
+.feed small { display: block; color: var(--ink-soft); }
+
+/* Footer */
+.site-footer { background: var(--brand-dark); color: #d6e5e6; font-size: 0.95rem; }
+.site-footer__inner { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 3rem; }
+.site-footer__name { font-family: var(--serif); font-size: 1.2rem; color: #fff; margin: 0 0 0.4rem; }
+.site-footer p { margin: 0; }
+.site-footer nav { display: grid; gap: 0.35rem; align-content: start; }
+.site-footer a { color: #fff; }
+.site-footer__legal { grid-column: 1 / -1; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.875rem; }
+
+@media (max-width: 56rem) {
+  .page--with-nav { grid-template-columns: 1fr; gap: 1.5rem; }
+  .section-nav { position: static; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .main-nav { margin-left: 0; order: 3; width: 100%; }
+  .lang { margin-left: auto; }
+  .hero { padding: 2.5rem 0 2rem; }
+}
+
+/* Printing: the letter for the doctor has to fit on one clean page. */
+@media print {
+  .site-header, .site-footer, .section-nav, .skip, .review, .no-print, .eyebrow { display: none !important; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .page { display: block; padding: 0; }
+  .prose { max-width: none; }
+  h1 { font-size: 18pt; } h2 { font-size: 13pt; margin-top: 1.2rem; }
+  a { color: inherit; text-decoration: none; }
+  .disclaimer { margin-top: 1rem !important; }
+}
+
+/* Letter for the doctor: the first list is a tick list, so it has no bullets. */
+.prose--letter ul:first-of-type { list-style: none; padding-left: 0; }
+@media print {
+  .prose--letter { font-size: 9.5pt; line-height: 1.35; }
+  .prose--letter h1, .prose--letter .lead { display: none; }
+  .prose--letter p, .prose--letter ul { margin-bottom: 0.5rem; }
+  .prose--letter li { margin-bottom: 0.1rem; }
+}
