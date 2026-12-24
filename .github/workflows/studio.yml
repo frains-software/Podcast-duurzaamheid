@@ -80,9 +80,23 @@ jobs:
           --force "${{ inputs.force }}"
           --changed "${{ steps.changed.outputs.files }}"
 
+      # Een haperende apt-mirror hield op 24 december de hele run 45 minuten vast.
+      # Daarom: apt met korte time-outs, en anders een statische ffmpeg-build.
       - name: ffmpeg
         if: steps.plan.outputs.action != 'skip'
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        timeout-minutes: 10
+        run: |
+          command -v ffmpeg && exit 0
+          APT="-o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20"
+          if timeout 300 sudo apt-get $APT update && timeout 300 sudo apt-get $APT install -y ffmpeg; then
+            exit 0
+          fi
+          echo "apt faalde, statische ffmpeg-build gebruiken"
+          curl -fsSL --retry 3 --max-time 180 -o /tmp/ffmpeg.tar.xz \
+            https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          mkdir -p "$HOME/ffmpeg" && tar -xJf /tmp/ffmpeg.tar.xz -C "$HOME/ffmpeg" --strip-components=1
+          echo "$HOME/ffmpeg" >> "$GITHUB_PATH"
+          "$HOME/ffmpeg/ffmpeg" -version | head -1
 
       - name: Schrijven met Claude (vangnet)
         if: steps.plan.outputs.action == 'write'
